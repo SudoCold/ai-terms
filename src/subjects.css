@@ -1,0 +1,26 @@
+:root {
+  --ai-ink: #3f674e; --ai-surface: #e4ece2;
+  --ml-ink: #805b30; --ml-surface: #eee5d9;
+  --dl-ink: #654799; --dl-surface: #e9e2f2;
+  --llm-ink: #315e79; --llm-surface: #e1ebf3;
+}
+.artificial-intelligence-fundamentals { --subject-ink: var(--ai-ink); --subject-surface: var(--ai-surface); }
+.machine-learning { --subject-ink: var(--ml-ink); --subject-surface: var(--ml-surface); }
+.deep-learning-and-neural-networks { --subject-ink: var(--dl-ink); --subject-surface: var(--dl-surface); }
+.modern-ai-and-llm-terminology { --subject-ink: var(--llm-ink); --subject-surface: var(--llm-surface); }
+.subject-item .subject-icon, .category-badge { color: var(--subject-ink); background: var(--subject-surface); }
+.definition-footer .mini-dot { color: var(--subject-ink); }
+.subject-name { flex: 1; min-width: 0; line-height: 1.45; text-align: left; }
+.subject-icon, .subject-count { flex-shrink: 0; }
+.subject-item { height: auto; padding-top: 10px; padding-bottom: 10px; }
+.category-badge { white-space: normal; }
+.category-badge > span { flex-shrink: 0; }
+.term-link .category-badge { max-width: 42%; }
+.filters { flex-wrap: wrap; }
+.category-tabs { flex-wrap: wrap; max-width: 100%; min-width: 0; }
+
+
+.category-tab { text-align: left; }
+@media (min-width: 601px) { .sidebar { overflow-y: auto; } }
+
+

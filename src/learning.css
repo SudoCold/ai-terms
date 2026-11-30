@@ -1,0 +1,31 @@
+.learning-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 17px 0 0; }
+.learning-count { display: flex; align-items: center; gap: 5px; color: #526a8d; font-size: 11px; }
+.learning-count strong { color: #1d4ed8; }
+.reset-clicked, .shuffle-ten { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 35px; padding: 7px 10px; border: 1px solid #d6e2f5; border-radius: 7px; font-size: 11px; color: #315d9b; background: white; }
+.reset-clicked:hover:not(:disabled) { background: #eaf1ff; border-color: #aac5f6; }
+.shuffle-ten { color: white; background: var(--accent); border-color: var(--accent); }
+.shuffle-ten:hover:not(:disabled) { background: var(--accent-hover); }
+.random-session { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 22px; padding: 24px; border: 1px solid #ccddfa; border-radius: 12px; background: #ecf3ff; }
+.random-session p { margin: 12px 0 8px; font-size: 24px; letter-spacing: -.7px; color: #1d4b96; font-weight: 650; }
+.random-session div > span:not(.eyebrow) { display: block; color: #4c668c; font-size: 11px; line-height: 1.8; }
+.random-session .session-hint { margin-top: 4px; }
+.random-session progress { appearance: none; width: 160px; max-width: 30%; height: 7px; border: none; border-radius: 10px; overflow: hidden; background: #d0dff8; flex-shrink: 0; }
+.random-session progress::-webkit-progress-bar { background: #d0dff8; }
+.random-session progress::-webkit-progress-value { background: #2563eb; border-radius: 10px; }
+.term-row.is-opened { background: #eaf2ff; border-color: #c9dbfb; border-left-color: #2563eb; }
+.term-row.is-opened:hover { background: #dfeaff; }
+.term-row.is-opened .term-name { color: #1e4b98; }
+.opened-label { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; color: #2356a6; font-size: 9px; line-height: 1.5; }
+.related-card.is-opened { background: #eaf2ff; border-color: #b9d1f9; }
+.related-card .opened-label { margin-top: 8px; }
+.daily-card.is-opened { border-left: 3px solid #2563eb; }
+@media (max-width: 950px) { .term-row .opened-label { font-size: 0; gap: 0; } }
+@media (max-width: 600px) {
+  .learning-toolbar { flex-wrap: wrap; gap: 8px; }
+  .learning-count { font-size: 10px; min-height: 30px; }
+  .reset-clicked { font-size: 10px; }
+  .shuffle-ten { min-height: 37px; }
+  .random-session { flex-direction: column; align-items: stretch; gap: 17px; padding: 20px; }
+  .random-session p { font-size: 23px; }
+  .random-session progress { width: 100%; max-width: 100%; }
+}
