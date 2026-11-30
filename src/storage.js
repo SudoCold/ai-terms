@@ -21,3 +21,23 @@ export function readVisitedIds() {
       : readIds('ai-terms:visited');
   } catch { return []; }
 }
+
+export const randomBatchKey = set => `ai-terms:${set}:random-ten`;
+export function readRandomBatch(set) {
+  try {
+    // Only Set 1 can import the pre-library version's stable study set.
+    const key = randomBatchKey(set);
+    const source = localStorage.getItem(key) === null && set === 'set-1' ? 'ai-terms:random-ten' : key;
+    const batch = readIds(source).filter(id => terms.some(term => term.id === id && term.set === set));
+    return batch.length <= 10 ? batch : [];
+  } catch { return []; }
+}
+
+export function readActiveSet() {
+  try { return localStorage.getItem('ai-terms:active-set') === 'set-2' ? 'set-2' : 'set-1'; }
+  catch { return 'set-1'; }
+}
+export function writeActiveSet(set) {
+  try { localStorage.setItem('ai-terms:active-set', set); return true; }
+  catch { return false; }
+}

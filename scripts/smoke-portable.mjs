@@ -47,6 +47,7 @@ try {
   assert.equal(await page.locator('.term-row').count(), 200);
   for (const [i,query,name] of [[0,'AI','Artificial Intelligence'],[1,'PCA','Principal Component Analysis'],[2,'LSTM','Long Short-Term Memory'],[3,'RAG','Retrieval-Augmented Generation']]) {
     await page.locator('.subject-nav').getByRole('button',{name:new RegExp(categories[i])}).click();
+    await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===50);
     assert.equal(await page.locator('.term-row').count(), 50);
     await page.getByRole('searchbox').fill(query);
     await page.locator('.term-link').click();
@@ -55,6 +56,7 @@ try {
     await page.locator('.primary-nav').getByRole('button',{name:'All terms',exact:true}).click();
   }
   await page.getByRole('button',{name:'Random 10',exact:true}).click();
+  await page.getByRole('heading',{name:'Your random ten',exact:true}).waitFor();
   await page.getByRole('heading',{name:'Your next ten are one click away.'}).waitFor();
   assert.equal(await page.locator('.term-row').count(), 0);
   await page.getByRole('button',{name:'Shuffle 10 terms'}).click();
@@ -62,13 +64,37 @@ try {
   assert.equal(ids.length,10); assert.equal(new Set(ids).size,10);
   await page.locator('.term-link').first().click();
   await page.locator('.definition-card').waitFor();
+  await page.getByRole('button',{name:'Set 2',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===200);
+  await page.getByRole('button',{name:'Random 10',exact:true}).click();
+  await page.getByRole('heading',{name:'Your random ten',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Your next ten are one click away.'}).waitFor();
+  await page.getByRole('button',{name:'Shuffle 10 terms'}).click();
+  const batch2=await page.locator('.term-row').evaluateAll(rows=>rows.map(r=>r.dataset.termId));
+  assert.equal(batch2.length,10); assert.ok(batch2.every(id=>!ids.includes(id)));
+  await page.locator('.term-link').first().click();
+  await page.locator('.definition-card').waitFor();
+  await page.getByRole('button',{name:'Save term',exact:true}).click();
   await app.close(); app=null;
   console.log('Portable launcher opened and closed successfully.');
   app=await launch(); page=app.page;
+  assert.equal(await page.getByRole('button',{name:'Set 2',exact:true}).getAttribute('aria-pressed'),'true');
   await page.getByRole('button',{name:'Saved terms',exact:true}).click();
+  await page.getByRole('heading',{name:'Good ideas. Worth keeping.'}).waitFor();
+  await page.locator('.term-row').first().waitFor();
+  assert.equal(await page.locator('.term-row.is-opened').count(),1);
+  await page.getByRole('button',{name:'Random 10',exact:true}).click();
+  await page.getByRole('heading',{name:'Your random ten',exact:true}).waitFor();
+  await page.locator('.term-row').first().waitFor();
+  assert.deepEqual(await page.locator('.term-row').evaluateAll(rows=>rows.map(r=>r.dataset.termId)),batch2);
+  await page.getByRole('button',{name:'Set 1',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelector('.library-option[aria-label="Set 1"]').getAttribute('aria-pressed')==='true');
+  await page.getByRole('button',{name:'Saved terms',exact:true}).click();
+  await page.getByRole('heading',{name:'Good ideas. Worth keeping.'}).waitFor();
   await page.locator('.term-row').first().waitFor();
   assert.equal(await page.locator('.term-row.is-opened').count(),4);
   await page.getByRole('button',{name:'Random 10',exact:true}).click();
+  await page.getByRole('heading',{name:'Your random ten',exact:true}).waitFor();
   await page.locator('.term-row').first().waitFor();
   assert.deepEqual(await page.locator('.term-row').evaluateAll(rows=>rows.map(r=>r.dataset.termId)),ids);
   await page.locator(`.term-row.is-opened[data-term-id="${ids[0]}"]`).waitFor();
@@ -79,6 +105,10 @@ try {
   await page.getByRole('button',{name:'Reset clicked terms'}).click();
   assert.deepEqual(await page.locator('.term-row').evaluateAll(rows=>rows.map(r=>r.dataset.termId)),batch);
   await page.reload(); await page.locator('.term-row').first().waitFor();
-  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('ai-terms:visited'))),[]);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('ai-terms:visited'))),[batch2[0]]);
+  await page.getByRole('button',{name:'Set 2',exact:true}).click();
+  await page.locator(`.term-row.is-opened[data-term-id="${batch2[0]}"]`).waitFor();
+  assert.deepEqual(await page.locator('.term-row').evaluateAll(rows=>rows.map(r=>r.dataset.termId)),batch2);
+  assert.ok((await page.locator('.term-row').evaluateAll(rows=>rows.map(r=>r.dataset.termId))).every(id=>!batch.includes(id)));
   console.log(`PASS: v${version} portable executable, four subjects, definitions, bookmarks, opened colors, button-only shuffle, persistent batch across full restart, exclusion of opened terms and persistent reset.`);
 } finally {await app?.close();}

@@ -2,7 +2,8 @@ import { _electron as electron } from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { terms } from '../src/data/terms.js';
+import { termsForSet } from '../src/data/terms.js';
+const terms = termsForSet('set-1');
 
 const root = process.cwd();
 const executablePath = process.argv[2] ? path.resolve(process.argv[2]) : undefined;
@@ -100,7 +101,7 @@ try {
     await row(id).locator('.opened-label').waitFor();
   }
   assert.equal(await page.getByRole('button', { name: 'Shuffle 10 terms' }).isDisabled(), true);
-  await page.evaluate(() => localStorage.removeItem('ai-terms:random-ten'));
+  await page.evaluate(() => localStorage.removeItem('ai-terms:set-1:random-ten'));
   await page.reload();
   await page.getByRole('heading', { name: 'You’ve opened every term.' }).waitFor();
   assert.equal(await page.locator('.term-row').count(), 0);
@@ -142,6 +143,3 @@ try {
   assert.deepEqual(errors, []);
   console.log('PASS: v1 migration, persistent opened colors, independent bookmarks, stable random ten, detail reload/back, complete round, unseen-only shuffle, fewer than ten remaining, exhausted catalog, global reset, preserved saved terms, and mobile layout.');
 } finally { await app?.close(); }
-
-
-

@@ -1,6 +1,6 @@
 {
   "name": "ai-terms-desktop",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "An offline desktop glossary of AI fundamentals, machine learning, deep learning, and modern LLM terminology.",
   "author": "SudoCold",
@@ -15,6 +15,7 @@
     "test": "node --test tests/*.test.mjs",
     "test:desktop": "node scripts/smoke-test.mjs",
     "test:learning": "node scripts/smoke-learning.mjs",
+    "test:sets": "node scripts/smoke-sets.mjs",
     "package": "npm run build && node scripts/package.mjs",
     "icon": "node scripts/create-icon.mjs"
   },

@@ -2,6 +2,7 @@ import { _electron as electron } from 'playwright-core';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { categories, terms } from '../src/data/terms.js';
 
 const profile = path.resolve('.cache/test-desktop-profile');
@@ -23,12 +24,13 @@ try {
   await page.setViewportSize({width:1360,height:900});
   await page.getByRole('heading',{name:'Understand AI. One term at a time.'}).waitFor();
   assert.equal(await page.title(), 'AI Terms — Your field guide to artificial intelligence.');
-  assert.equal(await page.locator('.version').innerText(), 'v1.0.0');
+  assert.equal(await page.locator('.version').innerText(), `v${JSON.parse(readFileSync('package.json','utf8')).version}`);
   assert.equal(await page.locator('.term-row').count(), 200);
   await page.screenshot({path:'test-results/library.png'});
   const search = page.getByRole('searchbox');
   for (const [i, query, name] of [[0,'AI','Artificial Intelligence'],[1,'PCA','Principal Component Analysis'],[2,'LSTM','Long Short-Term Memory'],[3,'RAG','Retrieval-Augmented Generation']]) {
     await page.locator('.subject-nav').getByRole('button',{name:new RegExp(categories[i])}).click();
+    await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===50);
     assert.equal(await page.locator('.term-row').count(), 50);
     assert.ok((await page.locator('.term-row .category-badge').allTextContents()).every(t=>t===categories[i]));
     await page.screenshot({path:`test-results/subject-${i+1}.png`});
@@ -77,6 +79,25 @@ try {
   await page.locator('.term-link').first().click();
   await page.locator('.definition-card').waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), true);
+  await page.getByRole('button',{name:'Set 2',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===200);
+  assert.equal(await page.locator('.term-row').count(),200);
+  await page.setViewportSize({width:1360,height:900});
+  await page.screenshot({path:'test-results/library-set2.png'});
+  for (const [i,query,name] of [[0,'MDP','Markov Decision Process'],[1,'DBSCAN','DBSCAN'],[2,'ViT','Vision Transformer'],[3,'KV Cache','Key-Value Cache']]) {
+    await page.locator('.subject-nav').getByRole('button',{name:new RegExp(categories[i])}).click();
+    await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===50);
+    assert.equal(await page.locator('.term-row').count(),50);
+    await search.fill(query);
+    assert.equal(await page.locator('.term-row').count(),1);
+    await page.locator('.term-link').click();
+    await page.getByRole('heading',{name:`${name}.`,exact:true}).waitFor();
+    assert.ok((await page.locator('.related-card').evaluateAll(links=>links.every(a=>a.hash.includes('set=set-2')))));
+    if(i===3) await page.screenshot({path:'test-results/definition-set2.png'});
+  }
+  await page.getByRole('button',{name:'Set 1',exact:true}).click();
+  await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===200);
+  assert.equal(await page.locator('.term-row').count(),200);
   const security = await app.evaluate(({BrowserWindow})=>{
     const p=BrowserWindow.getAllWindows()[0].webContents.getLastWebPreferences();
     return {nodeIntegration:p.nodeIntegration,contextIsolation:p.contextIsolation,sandbox:p.sandbox};
@@ -85,6 +106,3 @@ try {
   assert.deepEqual(errors,[]); assert.deepEqual(requests,[]);
   console.log('PASS: four subjects, search, definition pages, opened colors, bookmarks, history, persistence, sorting, filters, keyboard shortcut, responsive layouts, offline operation and Electron isolation.');
 } finally { await app?.close(); }
-
-
-

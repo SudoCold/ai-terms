@@ -1,4 +1,5 @@
-// Original introductory definitions, organized into four subjects.
+import { set2Subjects } from './set2.js';
+// Set 1's original definitions and IDs are retained unchanged.
 const fundamentals = `
 Artificial Intelligence|AI|Artificial intelligence builds computer systems for tasks associated with human intelligence. These tasks include recognizing patterns, reasoning about choices, and understanding language.
 Algorithm||An algorithm is a sequence of instructions for solving a problem or producing a result. An AI system can combine many algorithms to learn and make decisions.
@@ -215,26 +216,31 @@ export const categories = ['Artificial Intelligence Fundamentals', 'Machine Lear
 export function slugify(value) {
   return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
-function parse(text, category) {
+function parse(text, category, set) {
   return text.trim().split('\n').map(line => {
     const [name, abbreviation, definition] = line.split('|');
-    return { id: slugify(name), name, abbreviation, definition, category };
+    return { id: slugify(name), name, abbreviation, definition, category, set };
   });
 }
-export const terms = [fundamentals, machineLearning, deepLearning, modernAI]
-  .flatMap((text, i) => parse(text, categories[i])).sort((a, b) => a.name.localeCompare(b.name));
+export const sets = [{ id: 'set-1', name: 'Set 1', subtitle: 'The original collection' }, { id: 'set-2', name: 'Set 2', subtitle: 'Keep exploring' }];
+export const terms = [
+  ...[fundamentals, machineLearning, deepLearning, modernAI].flatMap((text, i) => parse(text, categories[i], 'set-1')),
+  ...set2Subjects.flatMap((text, i) => parse(text, categories[i], 'set-2')),
+].sort((a, b) => a.name.localeCompare(b.name));
+export const termsForSet = set => terms.filter(term => term.set === set);
 export function normalize(value) {
   return value.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
-export function filterTerms({ query = '', category = 'All', letter = 'All', ids = null } = {}) {
+export function filterTerms({ query = '', category = 'All', letter = 'All', ids = null, set = null } = {}) {
   const needle = normalize(query);
-  const pool = terms.filter(term => (category === 'All' || term.category === category) &&
+  const pool = terms.filter(term => (!set || term.set === set) && (category === 'All' || term.category === category) &&
     (letter === 'All' || term.name[0].toUpperCase() === letter) && (!ids || ids.includes(term.id)));
   const exactAbbreviation = needle && pool.some(term => term.abbreviation && normalize(term.abbreviation) === needle);
   return pool.filter(term => !needle || (exactAbbreviation ? normalize(term.abbreviation) === needle :
     normalize(`${term.name} ${term.abbreviation}`).includes(needle)));
 }
-export function dailyTerm(date = new Date()) {
+export function dailyTerm(date = new Date(), set = 'set-1') {
   const seed = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
-  return terms[seed % terms.length];
+  const pool = termsForSet(set);
+  return pool[seed % pool.length];
 }
