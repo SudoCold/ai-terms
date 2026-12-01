@@ -18,9 +18,16 @@ test('400 distinct terms; each library has 50 per subject and concise definition
     assert.equal(typeof term.abbreviation, 'string');
   }
 });
-test('Set 1 exactly preserves all version 1.0.0 term fields and definitions', () => {
-  const original = termsForSet('set-1').map(({set,...term})=>term);
-  assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'), 'c923a779f7f6923b905d48037547dc0b1c8935d1d651c9d6286ac88480120f51');
+test('kid-friendly rewrites preserve both libraries\' original identities for saved progress', () => {
+  // Hashes captured from v1.0.1, excluding only the definitions intentionally rewritten in v1.0.2.
+  const originals = {
+    'set-1': '49dc6480840f1c0ad84dd4f720f82c605843652a93fdccb4858b30a73fe5dca7',
+    'set-2': '5b9e1e64cb9f1cb2cf9a7fe7d6f2fcc0e31ba4e8c3a16aca09d56918585c1131',
+  };
+  for (const [set, expected] of Object.entries(originals)) {
+    const identities = termsForSet(set).map(({definition,...identity})=>identity);
+    assert.equal(createHash('sha256').update(JSON.stringify(identities)).digest('hex'), expected, set);
+  }
 });
 test('search handles names, abbreviations, punctuation, subjects, letters and empty results', () => {
   assert.equal(filterTerms({query:'rAg'})[0].name, 'Retrieval-Augmented Generation');

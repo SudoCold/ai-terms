@@ -38,7 +38,7 @@ try {
     assert.equal(await page.locator('.term-row').count(), 1);
     await page.locator('.term-link').click();
     await page.getByRole('heading',{level:1,name:`${name}.`,exact:true}).waitFor();
-    assert.ok((await page.locator('.definition-card > p').innerText()).length > 70);
+    assert.equal(await page.locator('.definition-card > p').innerText(), terms.find(term=>term.name===name).definition);
     if (i===3) await page.screenshot({path:'test-results/definition.png'});
     await page.getByRole('button',{name:'Save term',exact:true}).click();
     await page.getByRole('link',{name:'Back to all terms',exact:true}).click();

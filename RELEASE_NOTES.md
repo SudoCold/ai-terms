@@ -1,15 +1,10 @@
-# AI Terms 1.0.1
+# AI Terms 1.0.2
 
-Two separate libraries, with 400 concise definitions in total.
+All 400 definitions now use kid-friendly language, with everyday examples to make AI easier to understand.
 
-- **Set 1** preserves all 200 original terms, IDs, and definitions from version 1.0.0.
-- **Set 2** adds 200 different terms: 50 each in Artificial Intelligence Fundamentals, Machine Learning, Deep Learning and Neural Networks, and Modern AI and LLM Terminology.
-- Choose a library using the Set 1 / Set 2 buttons on every page.
-- Each library has its own persistent **Random 10**, drawn exclusively from its own unopened terms. The two libraries cannot overlap.
-- Shuffle runs only when you click **Shuffle 10 terms**. Opening a definition, navigating, switching libraries, and restarting preserve both batches and their order.
-- With fewer than ten unopened terms left in a library, shuffle returns only those remaining terms. Exhausting one library does not disable the other library's shuffle.
-- Reset clicked terms in the selected library without affecting the other library's progress, either batch, bookmarks, or history.
-- Search, subjects, alphabet filters, bookmarks, recent history, related definitions, daily terms, and discovery respect the selected library.
-- Version 1.0.0 opened markers, bookmarks, recent history, and the exact Random 10 batch migrate to Set 1 automatically. Set 2 starts unopened and waits for its shuffle button.
+- Rewritten every definition in **Set 1** and **Set 2** using simpler words and concrete comparisons, such as recipes, practice quizzes, toys, and games.
+- Kept each definition to two short sentences, with important distinctions and limitations explained in plain language.
+- Preserved all term names, IDs, abbreviations, subjects, and library membership. Existing opened markers, bookmarks, history, and both Random 10 batches carry over when using the same Windows profile.
+- Both libraries still have 200 terms, with 50 in each of the four subjects. Search and independent study progress work as before.
 
-Close version 1.0.0, download **AI-Terms-1.0.1-Windows.exe**, and double-click it. Windows x64; portable, no installation required. First launch extracts the bundled runtime. The application is unsigned. `SHA256SUMS.txt` contains the download checksum.
+Close any earlier version, download **AI-Terms-1.0.2-Windows.exe**, and double-click it. Windows x64; portable, no installation required. First launch extracts the bundled runtime. The application is unsigned. `SHA256SUMS.txt` contains the download checksum.

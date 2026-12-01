@@ -52,6 +52,7 @@ try {
     await page.getByRole('searchbox').fill(query);
     await page.locator('.term-link').click();
     await page.getByRole('heading',{name:`${name}.`,exact:true}).waitFor();
+    assert.equal(await page.locator('.definition-card > p').innerText(),terms.find(term=>term.name===name).definition);
     await page.getByRole('button',{name:'Save term',exact:true}).click();
     await page.locator('.primary-nav').getByRole('button',{name:'All terms',exact:true}).click();
   }
@@ -74,6 +75,7 @@ try {
   assert.equal(batch2.length,10); assert.ok(batch2.every(id=>!ids.includes(id)));
   await page.locator('.term-link').first().click();
   await page.locator('.definition-card').waitFor();
+  assert.equal(await page.locator('.definition-card > p').innerText(),terms.find(term=>term.id===batch2[0]).definition);
   await page.getByRole('button',{name:'Save term',exact:true}).click();
   await app.close(); app=null;
   console.log('Portable launcher opened and closed successfully.');

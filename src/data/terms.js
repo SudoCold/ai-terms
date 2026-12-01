@@ -1,215 +1,215 @@
 import { set2Subjects } from './set2.js';
-// Set 1's original definitions and IDs are retained unchanged.
+// Kid-friendly definitions; original term names and IDs stay stable for saved progress.
 const fundamentals = `
-Artificial Intelligence|AI|Artificial intelligence builds computer systems for tasks associated with human intelligence. These tasks include recognizing patterns, reasoning about choices, and understanding language.
-Algorithm||An algorithm is a sequence of instructions for solving a problem or producing a result. An AI system can combine many algorithms to learn and make decisions.
-Narrow AI||Narrow AI is designed for a limited task or set of tasks, such as translation. Success at one task does not imply an ability to handle every other task.
-Artificial General Intelligence|AGI|Artificial general intelligence describes a proposed system with broad abilities to learn and solve problems across domains. There is no universally accepted test or precise definition of when a system qualifies.
-Artificial Superintelligence|ASI|Artificial superintelligence is a hypothetical AI that exceeds human abilities across a broad range of intellectual tasks. It is a concept used in discussions about possible future systems.
-Intelligent Agent||An intelligent agent observes an environment and chooses actions to pursue an objective. A navigation program can use traffic information to select a route.
-Environment||An environment is the surrounding system an agent observes and acts within. It may be physical, such as a room, or digital, such as a game.
-Rational Agent||A rational agent selects actions expected to perform well given its goals and available information. Rationality does not require perfect knowledge or guarantee success.
-Autonomy||Autonomy is the ability to act with limited direct human control. Its degree depends on the decisions a system can make and the constraints placed on it.
-State||A state represents the relevant conditions of a system at a particular moment. In a game, it can include piece positions and whose turn it is.
-State Space||A state space is the collection of possible states considered by a problem-solving system. Searching it explores ways to move from an initial state toward a goal.
-Search Algorithm||A search algorithm explores possible choices to find a goal or useful solution. Different methods balance solution quality against time and memory use.
-Breadth-First Search|BFS|Breadth-first search explores states one level at a time, beginning near the initial state. It finds a path with the fewest steps when all steps have equal cost.
-Depth-First Search|DFS|Depth-first search follows one branch as far as possible before trying another. It can use little memory but may miss shorter solutions or loop without cycle handling.
-Heuristic||A heuristic is a practical estimate or rule that guides a search or decision. It can save effort without guaranteeing the best answer.
-A-Star Search|A*|A-star search prioritizes paths using the cost already paid plus an estimated remaining cost. With appropriate assumptions and a suitable heuristic, it can find a least-cost path.
-Knowledge Representation||Knowledge representation encodes facts, relationships, and rules for a computer to use. Common forms include logical statements, graphs, and structured records.
-Knowledge Base||A knowledge base is an organized collection of information a system can consult. It can contain explicit facts and rules rather than knowledge learned in model weights.
-Knowledge Graph||A knowledge graph represents entities and their relationships as a network. It can connect a person to a company through a works-for relationship.
-Ontology||An ontology formally describes the types of things in a domain and how they relate. It helps systems interpret concepts consistently.
-Symbolic AI||Symbolic AI uses explicit symbols, facts, and rules to represent knowledge and reason. A rule-based diagnostic tool is one example.
-Expert System||An expert system uses encoded knowledge and reasoning rules to advise on a particular domain. Its usefulness depends on the quality and coverage of that expertise.
-Rule-Based System||A rule-based system applies explicit conditions and actions, often expressed as if-then rules. Its behavior depends on the rules and how conflicts between them are resolved.
-Inference Engine||An inference engine applies reasoning rules to known information to derive conclusions. It is a central component of many expert systems.
-Forward Chaining||Forward chaining starts with known facts and repeatedly applies rules to discover new facts. It finds what follows from the evidence currently available.
-Backward Chaining||Backward chaining starts with a proposed conclusion and seeks facts or rules that support it. It works backward from a goal to the information needed to establish it.
-Deductive Reasoning||Deductive reasoning derives conclusions that must follow from the premises if the reasoning is valid. A reliable conclusion also requires true premises.
-Inductive Reasoning||Inductive reasoning generalizes observations into a broader pattern. Its conclusions can be useful without being logically certain.
-Abductive Reasoning||Abductive reasoning seeks a plausible explanation for observed evidence. It suggests what might explain the facts rather than proving that explanation is correct.
-Fuzzy Logic||Fuzzy logic represents degrees of membership or truth rather than only true and false. It can model ideas like slightly warm without treating membership values as probabilities.
-Constraint Satisfaction||Constraint satisfaction assigns values while obeying specified restrictions. Scheduling classes without room conflicts is a typical example.
-Planning||Planning chooses a sequence of actions to achieve a goal. It accounts for which actions are possible and how they change the world.
-Minimax||Minimax chooses a move assuming an opponent tries to make the outcome as unfavorable as possible. It is commonly used in two-player games with opposing objectives.
-Alpha-Beta Pruning||Alpha-beta pruning skips branches of minimax search that cannot change the final choice. It can produce the same decision while examining fewer positions.
-Natural Language Processing|NLP|Natural language processing develops methods for working with human language. Tasks include translation, information extraction, and language generation.
-Computer Vision|CV|Computer vision extracts useful information from images and video. Applications include detecting objects and measuring changes in a scene.
-Robotics||Robotics combines sensing, computation, and physical action in machines. AI can help a robot interpret its surroundings and select movements.
-Speech Recognition|ASR|Speech recognition converts spoken audio into written text. Accents, background noise, and specialized vocabulary can affect accuracy.
-Text-to-Speech|TTS|Text-to-speech converts written text into spoken audio. Systems may also control pronunciation, pace, and voice characteristics.
-Turing Test||The Turing test asks whether a judge can distinguish a machine's conversational behavior from a human's. Passing a particular version does not establish consciousness or general competence.
-AI Ethics||AI ethics studies how developing and using AI affects people and society. It considers fairness, privacy, accountability, and harm.
-Algorithmic Bias||Algorithmic bias is a systematic pattern in a system's behavior that can disadvantage particular people or groups. It can arise from data, design choices, deployment conditions, or their interaction.
-Fairness||Fairness concerns how a system distributes benefits and errors among people. Mathematical fairness criteria can conflict, so choosing one requires context.
-Explainability||Explainability is the ability to provide understandable reasons or descriptions for a system's behavior. A convincing explanation does not necessarily reflect the model's actual computation.
-Interpretability||Interpretability describes how directly people can understand a model's structure or behavior. A small decision tree is often easier to inspect than a large neural network.
-AI Safety||AI safety studies how to prevent and reduce harmful AI behavior. It includes evaluating reliability, controlling actions, and handling unexpected situations.
-AI Alignment||AI alignment concerns matching system objectives and behavior to intended human goals and constraints. Deciding which goals to pursue is itself part of the challenge.
-Human-in-the-Loop|HITL|Human-in-the-loop systems involve people in decisions, review, or feedback. Their effectiveness depends on whether people have enough information, time, and authority to intervene.
-Data Privacy||Data privacy concerns appropriate collection, use, sharing, and protection of information about people. AI can create privacy risks through training data, inputs, and outputs.
-Automation||Automation uses technology to perform tasks with reduced manual effort. It can rely on fixed rules, learned models, or both.
+Artificial Intelligence|AI|AI is computer technology that can do tasks such as spotting patterns, answering questions, or recognizing pictures. Think of a computer helper that learns useful skills from examples or follows rules.
+Algorithm||An algorithm is a list of steps for getting something done. It is like a recipe that tells a computer what to do and in what order.
+Narrow AI||Narrow AI is built to do a particular job, such as translating words or recognizing faces. Being good at that job does not mean it can do every other job.
+Artificial General Intelligence|AGI|AGI is the idea of an AI that could learn and solve many different kinds of problems. People do not agree on one exact test for deciding when an AI would count as AGI.
+Artificial Superintelligence|ASI|Artificial superintelligence is an imagined AI that would be better than people at a wide range of thinking tasks. People discuss it when considering what future AI might be like.
+Intelligent Agent||An intelligent agent takes in information and chooses actions to work toward a goal. A route planner does this when it checks traffic and picks a way home.
+Environment||An environment is the world around an agent that it can notice and act in. For a robot it might be a room, while for a game character it might be a game world.
+Rational Agent||A rational agent chooses the action it expects will best help it reach its goal. It uses the information it has, so even a sensible choice can turn out badly.
+Autonomy||Autonomy means a system can do some things without a person guiding every step. A robot vacuum has some autonomy when it finds its way around a room.
+State||A state is a snapshot of what matters about a situation right now. In chess, it includes where the pieces are and whose turn comes next.
+State Space||A state space is all the possible situations a system might consider. In a board game, it is like a giant collection of possible board arrangements.
+Search Algorithm||A search algorithm follows steps to look through possible answers or routes. It is like trying different paths through a maze until you find a way out.
+Breadth-First Search|BFS|Breadth-first search checks all choices one step away before checking choices two steps away. When every step costs the same, it finds a route with the fewest steps.
+Depth-First Search|DFS|Depth-first search follows one path as far as it can before going back to try another. It is like exploring one maze corridor fully, even if a shorter exit is elsewhere.
+Heuristic||A heuristic is a useful clue or rule of thumb that helps you choose what to try. It can save time, but it does not promise the best answer.
+A-Star Search|A*|A-star search chooses routes by adding the cost so far to a guess of the cost still ahead. With the right kind of guess and search rules, it can find the cheapest route.
+Knowledge Representation||Knowledge representation is a way to write down information so a computer can use it. It might describe that a robin is a bird and that birds have wings.
+Knowledge Base||A knowledge base is an organized collection of facts or rules a computer can look up. Think of it as a reference notebook for answering questions.
+Knowledge Graph||A knowledge graph connects things with links that explain how they are related. It could link a person to a school with a line meaning attends.
+Ontology||An ontology is a carefully organized guide to the kinds of things in a topic and their relationships. For animals, it might say that cats are mammals and mammals are animals.
+Symbolic AI||Symbolic AI works with written facts, symbols, and rules to solve problems. It is like following clues in a rule book instead of learning only from examples.
+Expert System||An expert system uses facts and rules collected from people who know a subject well. It is like a computer advice book for one area, and missing rules can limit its answers.
+Rule-Based System||A rule-based system follows instructions that say what to do when certain conditions are met. A simple rule might say that if the room is too hot, turn on the fan.
+Inference Engine||An inference engine uses known facts and rules to work out new conclusions. If it knows that all birds are animals and a robin is a bird, it can conclude that a robin is an animal.
+Forward Chaining||Forward chaining starts with facts and follows rules to see what else must be true. It is like starting with puzzle pieces and building toward the picture.
+Backward Chaining||Backward chaining starts with a question or possible answer and looks for facts that support it. It is like asking whether the grass is wet, then checking whether it rained.
+Deductive Reasoning||Deductive reasoning uses rules to reach a conclusion that must be true if the starting facts are true. If every marble in a bag is blue, a marble from that bag must be blue.
+Inductive Reasoning||Inductive reasoning uses examples to guess a broader pattern. Seeing many dogs enjoy walks might suggest that dogs usually enjoy walks, but it does not prove every dog does.
+Abductive Reasoning||Abductive reasoning looks for a likely explanation for what you notice. If the floor is wet, you might guess someone spilled water, even though another explanation is possible.
+Fuzzy Logic||Fuzzy logic lets something fit a description partly instead of only completely or not at all. It can describe water as somewhat warm, rather than forcing a choice between hot and cold.
+Constraint Satisfaction||Constraint satisfaction means finding an answer that obeys all the required rules. Making a school timetable with no teacher in two rooms at once is one example.
+Planning||Planning means choosing a set of actions that can lead to a goal. A robot might plan to move a chair before rolling through a blocked doorway.
+Minimax||Minimax picks a game move by imagining that the other player will respond as strongly as possible. It chooses the move with the best worst-case result among the moves it checks.
+Alpha-Beta Pruning||Alpha-beta pruning helps a game-playing computer skip choices that cannot change its final decision. It is a shortcut that keeps the same minimax answer while checking fewer moves.
+Natural Language Processing|NLP|Natural language processing helps computers work with the languages people speak and write. Translating a sentence or finding names in a story are examples.
+Computer Vision|CV|Computer vision helps computers find useful information in pictures and videos. It can help spot a cat in a photo or a pedestrian near a road.
+Robotics||Robotics is about building machines that sense their surroundings and take physical actions. A robot might use a camera to find a toy and an arm to pick it up.
+Speech Recognition|ASR|Speech recognition turns spoken words into written text. It is what lets a device write down your message when you speak, though noise can cause mistakes.
+Text-to-Speech|TTS|Text-to-speech turns written words into a voice you can hear. It can read a story aloud or speak the directions from a map app.
+Turing Test||The Turing test asks whether a person chatting with a hidden partner can tell a computer from a human. Sounding human in that chat does not prove the computer has feelings or understands everything.
+AI Ethics||AI ethics asks how to build and use AI in ways that treat people well. It includes questions about fairness, privacy, responsibility, and avoiding harm.
+Algorithmic Bias||Algorithmic bias happens when a computer system has a pattern of treating some people unfairly. It can come from the examples it learns from or the way people build and use it.
+Fairness||Fairness asks whether a system treats different people and groups in an acceptable way. Different ideas of fairness can clash, so people must think about the situation.
+Explainability||Explainability means being able to give people an understandable reason for an AI result. A reason that sounds good still needs checking to see whether it matches what the system actually did.
+Interpretability||Interpretability means how easily people can understand how a model works. A small tree of yes-or-no questions is usually easier to follow than a huge network of calculations.
+AI Safety||AI safety is about finding ways to prevent AI from causing harm. It includes testing mistakes, limiting risky actions, and preparing for unexpected situations.
+AI Alignment||AI alignment means trying to make an AI's goals and actions match what people intend. People also need to decide whose wishes matter and what limits the AI should follow.
+Human-in-the-Loop|HITL|Human-in-the-loop means a person takes part in checking, guiding, or approving a system's work. The person needs enough information and time to catch problems and make a difference.
+Data Privacy||Data privacy means handling personal information carefully and respecting how it is used or shared. For AI, that includes the information used to train it and the details people type into it.
+Automation||Automation means using technology to do tasks with less work from a person. A timer that turns lights on each evening is a simple example.
 `;
 
 const machineLearning = `
-Machine Learning|ML|Machine learning develops systems that learn patterns from examples to improve at a task. The learned model makes predictions or decisions on new inputs.
-Supervised Learning||Supervised learning trains a model on inputs paired with desired outputs. Predicting a house price from records of previous sales is one example.
-Unsupervised Learning||Unsupervised learning finds structure in data without provided target labels. It can reveal groups, unusual observations, or simpler representations.
-Semi-Supervised Learning||Semi-supervised learning combines a limited amount of labeled data with more unlabeled data. It helps when inputs are easier to collect than labels.
-Self-Supervised Learning||Self-supervised learning creates a training signal from the data itself. Predicting a missing part of an input is one way to learn useful representations.
-Reinforcement Learning|RL|Reinforcement learning trains an agent through actions and rewards from an environment. The agent seeks a strategy that improves expected cumulative reward.
-Classification||Classification predicts which category an input belongs to. Identifying whether an email is spam is a classification task.
-Regression||Regression predicts a numeric value from an input. Estimating tomorrow's electricity demand is a regression task.
-Clustering||Clustering groups observations using a chosen notion of similarity. Those groups do not necessarily match meaningful real-world categories.
-Dimensionality Reduction||Dimensionality reduction represents data with fewer variables while retaining useful structure. It can simplify visualization, storage, or subsequent modeling.
-Feature||A feature is an input variable or representation a model uses. A house-price model might use floor area and building age as features.
-Label||A label is the target output associated with a training example. In image classification, it might be the name of the object shown.
-Training Set||A training set contains examples used to fit a model's parameters. Its coverage and quality strongly affect what the model can learn.
-Validation Set||A validation set helps compare model choices and tune settings during development. Repeated optimization against it can eventually overfit those examples too.
-Test Set||A test set provides held-out evaluation after model development. Keeping it separate helps estimate performance on data the model was not selected to fit.
-Cross-Validation||Cross-validation evaluates a modeling procedure across multiple training and validation splits. It helps assess sensitivity to a particular split.
-Overfitting||Overfitting occurs when a model captures training details that do not generalize well. It may perform very well during training and poorly on new examples.
-Underfitting||Underfitting occurs when a model fails to capture important patterns even in training data. Causes include insufficient capacity, unsuitable features, and inadequate training.
-Generalization||Generalization is the ability to perform well on new examples from the relevant task. Training performance alone does not demonstrate it.
-Bias-Variance Tradeoff||The bias-variance tradeoff balances overly restrictive assumptions against excessive sensitivity to training data. It is one useful way to reason about prediction error.
-Hyperparameter||A hyperparameter is a setting chosen for a learning process or model structure. Examples include maximum tree depth and learning rate.
-Parameter||A parameter is a value learned or fitted by a model. Regression coefficients and neural network weights are examples.
-Loss Function||A loss function assigns a numerical penalty to model predictions. Training adjusts parameters to reduce that penalty over training examples.
-Gradient Descent||Gradient descent updates parameters in a direction that locally decreases a differentiable objective. The learning rate controls each update's size.
-Learning Rate||The learning rate scales parameter updates during optimization. Large values can destabilize training, while small values can make it slow.
-Regularization||Regularization discourages unwanted complexity or behavior during training. It can improve generalization through penalties or other constraints.
-Lasso Regression|L1|Lasso regression penalizes the absolute sizes of coefficients. It can shrink some coefficients to zero and thereby select features.
-Ridge Regression|L2|Ridge regression penalizes squared coefficient sizes. It shrinks coefficients and can stabilize fitting when features are strongly correlated.
-Linear Regression||Linear regression predicts a numeric target using a weighted sum of features and an intercept. Its simplicity can make relationships easier to inspect.
-Logistic Regression||Logistic regression models class probabilities using a transformed linear score. Despite its name, it is commonly used for classification.
-Decision Tree||A decision tree predicts by following a series of feature-based splits. Very deep trees can fit training data closely and generalize poorly.
-Random Forest||A random forest combines many decision trees trained with randomness in their data and feature choices. Averaging or voting across them often reduces variance.
-Gradient Boosting||Gradient boosting repeatedly adds models that reduce the current training objective. Later models correct shortcomings of the existing ensemble.
-Support Vector Machine|SVM|A support vector machine learns a decision boundary with a large margin between classes. Kernels allow it to represent nonlinear boundaries.
-K-Nearest Neighbors|KNN|K-nearest neighbors predicts from the labels or values of nearby training examples. Results depend heavily on the distance measure and feature scaling.
-Naive Bayes||Naive Bayes applies Bayes' rule while treating features as conditionally independent given the class. It can work well even when that simplifying assumption is imperfect.
-K-Means||K-means divides observations into a chosen number of clusters using nearby centroids. Its usual objective minimizes squared distances within clusters.
-Principal Component Analysis|PCA|Principal component analysis finds orthogonal directions explaining decreasing amounts of variance. Keeping the leading directions provides a lower-dimensional linear representation.
-Feature Engineering||Feature engineering creates or transforms inputs to help models learn useful patterns. It should use information actually available at prediction time.
-Feature Scaling||Feature scaling adjusts numerical ranges or distributions of inputs. It is especially important for distance-based methods and many gradient-based optimizers.
-Data Leakage||Data leakage occurs when modeling uses information unavailable at prediction time. It can make measured performance look much better than actual performance.
-Class Imbalance||Class imbalance means some target classes occur much more often than others. Overall accuracy can then hide poor results on rare but important cases.
-Confusion Matrix||A confusion matrix counts predictions against actual classes. Binary classification uses true positives, false positives, true negatives, and false negatives.
-Accuracy||Accuracy is the fraction of evaluated predictions that are correct. It can mislead when classes are imbalanced or errors have different costs.
-Precision||Precision is the fraction of predicted positives that are actually positive. High precision means relatively few false alarms among positive predictions.
-Recall||Recall is the fraction of actual positives identified as positive. High recall means relatively few positive cases are missed.
-F1 Score||The F1 score is the harmonic mean of precision and recall. It balances those two measures but does not account for true negatives.
-ROC-AUC||ROC-AUC measures the area under a curve of true-positive versus false-positive rates across thresholds. It summarizes ranking performance rather than calibration or behavior at one threshold.
-Mean Squared Error|MSE|Mean squared error averages squared differences between numeric predictions and actual values. Squaring makes large errors contribute disproportionately.
-Concept Drift||Concept drift is a change over time in the relationship between inputs and the target. A model that once worked well may need reassessment as that relationship changes.
+Machine Learning|ML|Machine learning teaches computers to find patterns in examples instead of giving them a rule for every case. A model can study pictures of cats and then try to recognize a new cat picture.
+Supervised Learning||Supervised learning teaches a model with examples that include the correct answers. It is like practicing with picture cards that already say cat or dog.
+Unsupervised Learning||Unsupervised learning looks for patterns in examples without being given the answers. It might sort a box of mixed toys into groups based on how similar they look.
+Semi-Supervised Learning||Semi-supervised learning uses a few examples with answers and many examples without answers. It is useful when collecting pictures is easy but naming everything in them takes time.
+Self-Supervised Learning||Self-supervised learning makes practice questions from the data itself. A model might hide a word in a sentence and learn by trying to fill it in.
+Reinforcement Learning|RL|Reinforcement learning teaches an agent through actions and reward scores. Like learning a game, it tries to find choices that lead to more reward over time.
+Classification||Classification means choosing which group something belongs to. A computer might classify a message as spam or a picture as showing a cat.
+Regression||Regression means predicting a number rather than picking a category. Guessing tomorrow's temperature from past weather is one example.
+Clustering||Clustering means putting similar examples into groups without being told the group names first. It is like sorting buttons by appearance, though the groups may not match what a person expects.
+Dimensionality Reduction||Dimensionality reduction turns many details about something into a smaller set of useful details. It is like making a simpler map that keeps the parts you need.
+Feature||A feature is one piece of information a model uses to make a prediction. To guess a house price, useful features might include its size and number of rooms.
+Label||A label is the answer attached to an example used for learning. A photo of a puppy might have the label dog.
+Training Set||A training set is the collection of examples a model practices on. Like a practice book, it shapes what the model gets a chance to learn.
+Validation Set||A validation set is a separate collection of examples used to choose settings while building a model. It is like a practice quiz that helps decide what to improve before the final test.
+Test Set||A test set checks a finished model on examples kept out of training and model selection. It is like a final exam with questions the student has not practiced on.
+Cross-Validation||Cross-validation divides examples into groups and takes turns using each group for checking. It is like giving several practice quizzes so one lucky quiz does not decide the result.
+Overfitting||Overfitting happens when a model memorizes practice examples too closely and struggles with new ones. It is like memorizing a worksheet's answers without learning how to solve similar questions.
+Underfitting||Underfitting happens when a model has not learned enough of the important patterns. It is like using only the rule has legs to tell cats from chairs.
+Generalization||Generalization means using what was learned to do well on new examples. A model that learns from some dog pictures should also recognize dogs in pictures it has never seen.
+Bias-Variance Tradeoff||The bias-variance tradeoff balances a model being too simple against depending too much on its practice examples. One misses important patterns, while the other can chase tiny details that do not help with new cases.
+Hyperparameter||A hyperparameter is a setting people choose to guide how a model learns or is built. It is like choosing practice time or difficulty before a lesson begins.
+Parameter||A parameter is a number inside a model that is adjusted during learning. Think of it as a little dial that helps control the model's answer.
+Loss Function||A loss function gives a number that measures how wrong a model's prediction is. Training tries to adjust the model so this mistake score gets smaller.
+Gradient Descent||Gradient descent improves a model by taking small steps in a direction that lowers its mistake score. It is like walking downhill, using the slope under your feet as a guide.
+Learning Rate||The learning rate controls how big a model's adjustment steps are during training. Steps that are too big can overshoot, while tiny steps can make learning slow.
+Regularization||Regularization adds limits or penalties that encourage a model to learn patterns that also work on new examples. It is like asking for a simple rule instead of a complicated list of memorized answers.
+Lasso Regression|L1|Lasso regression predicts numbers while pushing the model's input weights toward zero. Some weights can become exactly zero, so the model stops using those inputs.
+Ridge Regression|L2|Ridge regression predicts numbers while discouraging very large input weights. It is like keeping the model's dials from turning too far based on its practice examples.
+Linear Regression||Linear regression predicts a number by adding up input values multiplied by learned weights, plus a starting amount. With just one input, its predictions form a straight line.
+Logistic Regression||Logistic regression estimates the chance that something belongs to a category. Despite the name, it is often used for choices like spam or not spam.
+Decision Tree||A decision tree makes a prediction by following a series of questions about the input. It is like a guessing game that asks whether an animal has wings and then whether it can fly.
+Random Forest||A random forest combines answers from many decision trees built with different random choices. It is like asking a group of slightly different question-asking helpers to vote.
+Gradient Boosting||Gradient boosting builds a team of models one after another. Each new helper tries to reduce mistakes made by the team so far.
+Support Vector Machine|SVM|A support vector machine looks for a dividing boundary with a wide gap between groups of examples. It is like drawing a line between red and blue marbles while leaving room on both sides.
+K-Nearest Neighbors|KNN|K-nearest neighbors predicts an answer by checking the most similar examples it already knows. It is like guessing a mystery fruit by comparing it with a few nearby fruits on a chart.
+Naive Bayes||Naive Bayes combines clues to estimate which category an example belongs to. It simplifies the calculation by treating clues as independent within each category, even when they are not.
+K-Means||K-means sorts examples into a chosen number of groups around group centers. It repeatedly moves the centers and assigns each example to its nearest center.
+Principal Component Analysis|PCA|PCA combines many measurements into new directions that capture the biggest differences between examples. Keeping just a few directions makes the data simpler, but some detail is lost.
+Feature Engineering||Feature engineering means creating useful clues from raw information for a model. A date of birth could become age, which may be easier for a model to use.
+Feature Scaling||Feature scaling puts number-based inputs on more comparable scales. It helps stop a measurement like distance in meters from overpowering one written as a small decimal.
+Data Leakage||Data leakage happens when a model gets clues during training or checking that it would not have in real use. It is like accidentally letting a student see the answer sheet before an exam.
+Class Imbalance||Class imbalance means some answer categories have far more examples than others. If almost every photo shows a dog, a model might ignore the few cat photos and still seem accurate.
+Confusion Matrix||A confusion matrix is a table comparing a model's guesses with the correct categories. It shows which answers the model gets right and which groups it mixes up.
+Accuracy||Accuracy is the share of predictions that are correct. Getting nine out of ten right means ninety percent accuracy, but it matters which mistake was made.
+Precision||Precision asks how many things a model marked as positive really were positive. If it flags ten messages as spam and eight are spam, its precision is eight out of ten.
+Recall||Recall asks how many of the actual positive cases a model managed to find. If ten messages are spam and it catches eight, its recall is eight out of ten.
+F1 Score||The F1 score combines precision and recall into one score that is high only when both are strong. It helps check whether a model both catches the right cases and avoids too many false alarms.
+ROC-AUC||ROC-AUC scores how well a model puts positive cases above negative cases as the cutoff changes. A higher score usually means better ranking, but it does not pick the best cutoff for you.
+Mean Squared Error|MSE|Mean squared error measures number-prediction mistakes by squaring each error and taking the average. Squaring makes one very large mistake count more than several small ones.
+Concept Drift||Concept drift happens when the link between clues and correct answers changes over time. A spam detector may need new training when unwanted messages start using different tricks.
 `;
 
 const deepLearning = `
-Deep Learning|DL|Deep learning uses neural networks with multiple processing layers to learn representations. It is widely used for images, audio, language, and other complex inputs.
-Artificial Neural Network|ANN|An artificial neural network consists of connected computational units with learned parameters. Layers transform inputs into predictions or representations.
-Neuron||A neuron combines inputs, often using weights and a bias, and applies a function. It is a mathematical abstraction rather than a detailed biological simulation.
-Perceptron||A perceptron is an early binary classifier using a weighted input sum and threshold. A single perceptron can only separate classes with a linear boundary.
-Weight||A weight controls the contribution of an input or connection in a neural network. Training adjusts weights to improve the objective.
-Bias Term||A bias term is a learned offset added to a weighted sum. It shifts a unit's response independently of its input values.
-Activation Function||An activation function transforms a unit's input into its output. Nonlinear activations let stacked layers model more than one linear transformation.
-Rectified Linear Unit|ReLU|A rectified linear unit returns zero for negative inputs and leaves positive inputs unchanged. It is simple and widely used in hidden layers.
-Sigmoid||Sigmoid maps a real number to a value between zero and one. It is often used to represent a binary class probability.
-Softmax||Softmax transforms a vector of scores into positive values summing to one. These values often represent probabilities over mutually exclusive classes.
-Hyperbolic Tangent|tanh|Hyperbolic tangent maps inputs to values between negative one and one. Its gradient can become very small for large input magnitudes.
-Input Layer||An input layer receives a network's initial features or representations. Its shape depends on how the data is encoded.
-Hidden Layer||A hidden layer transforms information between network input and output. Multiple layers can learn progressively different representations.
-Output Layer||An output layer produces a network's final prediction or representation. Its size and activation depend on the task.
-Forward Pass||A forward pass computes outputs using inputs and current parameters. During training, those outputs are used to calculate loss.
-Backpropagation||Backpropagation applies the chain rule backward through a network to compute loss gradients. An optimizer uses those gradients to update parameters.
-Automatic Differentiation|Autodiff|Automatic differentiation computes derivatives by applying differentiation rules to program operations. It produces derivatives up to numerical precision rather than estimating them with finite differences.
-Computation Graph||A computation graph represents operations and their dependencies. Differentiation systems use it to propagate gradients through a calculation.
-Epoch||An epoch is one complete pass through a training dataset under the chosen sampling setup. Training commonly runs for several epochs.
-Batch||A batch is a group of examples processed together. Batch size affects memory use, throughput, and the behavior of gradient estimates.
-Mini-Batch Gradient Descent||Mini-batch gradient descent estimates each update's gradient from a subset of training examples. It balances efficiency with variability in the updates.
-Stochastic Gradient Descent|SGD|Stochastic gradient descent updates parameters using gradients estimated from sampled examples. In practice, the name often includes updates based on mini-batches.
-Adam Optimizer|Adam|Adam adapts updates using moving averages of gradients and squared gradients. Its behavior depends on settings including learning rate and numerical stabilization.
-Dropout||Dropout randomly disables selected activations during training. It discourages reliance on particular units and can improve generalization.
-Batch Normalization||Batch normalization normalizes activations using batch statistics during training, then applies learned scaling and shifting. Inference typically uses stored running statistics.
-Layer Normalization||Layer normalization normalizes selected features within each example rather than across a batch. It is commonly used in transformers.
-Vanishing Gradient||A vanishing gradient becomes very small as it passes through a network. This can make earlier layers learn slowly.
-Exploding Gradient||An exploding gradient grows excessively large during training. It can produce unstable updates or numerical failures.
-Gradient Clipping||Gradient clipping limits gradient magnitude before an update. It controls unusually large updates without guaranteeing stable training.
-Weight Initialization||Weight initialization sets parameter values before training. Suitable initial scales help signals and gradients propagate through a network.
-Convolutional Neural Network|CNN|A convolutional neural network applies learned filters across local regions with shared weights. It is especially useful for images and other inputs with local patterns.
-Convolution||A convolutional layer slides learned filters across an input to produce feature maps. Many libraries implement the closely related cross-correlation operation under this name.
-Kernel||A kernel in a convolutional network is a small array of learned filter weights. It detects local patterns at different input positions.
-Pooling||Pooling summarizes local feature-map regions using operations such as maximum or average. It can reduce spatial size and sensitivity to small shifts.
-Stride||Stride is how many input positions a convolution or pooling operation moves per step. Larger strides generally produce smaller outputs.
-Padding||Padding adds values around input boundaries before an operation such as convolution. It affects output size and how edges are processed.
-Recurrent Neural Network|RNN|A recurrent neural network processes sequences using a hidden state passed between steps. Basic versions can struggle with long-range dependencies.
-Long Short-Term Memory|LSTM|Long short-term memory uses gates and a cell state to regulate information flow in a recurrent network. It was designed to ease learning of longer dependencies.
-Gated Recurrent Unit|GRU|A gated recurrent unit uses gates to control hidden-state updates. It provides a simpler recurrent design than a typical LSTM.
-Bidirectional Network||A bidirectional network processes a sequence forward and backward. Its use of later context means it does not directly suit every real-time or causal task.
-Encoder||An encoder transforms input into representations for later components. It can produce a summary vector or a representation for each position.
-Decoder||A decoder produces output from a representation or previously generated elements. Some decoders generate a sequence one step at a time.
-Autoencoder||An autoencoder learns to reconstruct input through an intermediate representation. A bottleneck or other constraint encourages it to capture useful structure.
-Variational Autoencoder|VAE|A variational autoencoder learns a probabilistic latent representation and a decoder for generation. Its objective balances reconstruction against a distribution constraint.
-Generative Adversarial Network|GAN|A generative adversarial network trains a generator against a discriminator that distinguishes generated from real examples. The competition can produce realistic samples but complicate training.
-Residual Connection||A residual connection adds an earlier representation to a later transformation. This creates a direct information and gradient path that helps train deep networks.
-Transfer Learning||Transfer learning reuses knowledge from one task or dataset for another. A pretrained image network can be adapted to a smaller specialized dataset.
-Early Stopping||Early stopping ends training when a monitored criterion stops improving under a chosen rule. It can reduce overfitting and unnecessary computation.
-Cross-Entropy Loss||Cross-entropy loss penalizes predicted distributions that assign low probability to target outcomes. It commonly trains classifiers and language models.
-Tensor||A tensor is a multidimensional array representing data or parameters. Scalars, vectors, and matrices have zero, one, and two dimensions respectively.
+Deep Learning|DL|Deep learning uses many connected layers of calculations to learn patterns from examples. Early layers might notice simple shapes in a picture, while later layers combine them into more complex patterns.
+Artificial Neural Network|ANN|An artificial neural network is a computer model made of connected units that work with numbers. It learns by adjusting its connections so inputs lead to more useful answers.
+Neuron||A neuron is a small calculating unit inside an artificial neural network. It combines incoming numbers and turns them into an output, rather than working exactly like a brain cell.
+Perceptron||A perceptron is a simple model that adds up weighted clues and makes a yes-or-no choice. Its dividing rule is straight, so one perceptron cannot solve every kind of sorting problem.
+Weight||A weight is a number that controls how much one input affects a neural network's calculation. Learning changes these numbers, like adjusting the volume of different clues.
+Bias Term||A bias term is an extra learned number added to a unit's calculation. It is like shifting the starting point on a scale before considering the input.
+Activation Function||An activation function is a rule that changes a unit's combined input into its output. Many of these rules add bends that help a network learn more complicated patterns.
+Rectified Linear Unit|ReLU|ReLU is a simple rule that turns negative numbers into zero and keeps positive numbers as they are. Neural networks often use it between layers of calculations.
+Sigmoid||Sigmoid squeezes a number into a value between zero and one. A model can use it to represent a chance, such as how likely a picture is to show a dog.
+Softmax||Softmax turns a list of scores into positive shares that add up to one. A model might use those shares as its estimated chances for cat, dog, or bird.
+Hyperbolic Tangent|tanh|Hyperbolic tangent squeezes numbers into a range between negative one and one. Very large positive or negative inputs barely change its output, which can slow learning.
+Input Layer||The input layer is where information first enters a neural network. For a picture, it might receive numbers describing the colors of the pixels.
+Hidden Layer||A hidden layer is a middle layer of calculations between a network's input and answer. It changes the information into patterns the next layer can use.
+Output Layer||The output layer produces a neural network's final result. It might give a predicted temperature or scores for different kinds of animals.
+Forward Pass||A forward pass sends information through a model to calculate an answer. During training, that answer is compared with the correct one to measure the mistake.
+Backpropagation||Backpropagation works backward through a network to calculate how its adjustable numbers affect the mistake score. A learning method uses those calculations to decide what to change.
+Automatic Differentiation|Autodiff|Automatic differentiation lets a computer work out how small input changes affect a calculation's result. It follows math rules through each step, helping models learn which adjustments to make.
+Computation Graph||A computation graph is a map of calculation steps and how they connect. It is like a flowchart showing which numbers are needed to produce the next numbers.
+Epoch||An epoch is one full pass through the training examples. A model often goes through many epochs, like rereading a practice book several times.
+Batch||A batch is a group of examples a model processes together. It is like working through a handful of practice cards at a time instead of the whole box.
+Mini-Batch Gradient Descent||Mini-batch gradient descent adjusts a model using a small group of examples at each step. It is like checking a few practice answers before deciding what to improve next.
+Stochastic Gradient Descent|SGD|Stochastic gradient descent adjusts a model using randomly selected training examples. Each step uses an imperfect clue about improvement, but many steps can help the model learn.
+Adam Optimizer|Adam|Adam is a method for adjusting a model's numbers during learning. It remembers recent adjustment signals and their sizes to help choose a step for each number.
+Dropout||Dropout temporarily switches off randomly chosen parts of a neural network during training. It is like having teammates take turns sitting out so the team does not depend on just one helper.
+Batch Normalization||Batch normalization uses numbers from a training batch to put a layer's values on a steadier scale. When the trained model is used, it usually relies on saved averages instead.
+Layer Normalization||Layer normalization puts a group of values within one example on a more consistent scale. It is like adjusting the levels within one sound recording rather than comparing several recordings.
+Vanishing Gradient||A vanishing gradient is a learning signal that becomes extremely small as it travels backward through a network. Earlier layers then get only a tiny hint about what to change.
+Exploding Gradient||An exploding gradient is a learning signal that becomes far too large. It can make a model take wild adjustment steps and disrupt training.
+Gradient Clipping||Gradient clipping limits learning signals when they get too large. It is like putting a speed limit on adjustments to help avoid wild jumps.
+Weight Initialization||Weight initialization chooses a network's starting connection values before learning begins. Good starting sizes help information and learning signals move through the network.
+Convolutional Neural Network|CNN|A convolutional neural network learns small pattern finders that scan across an input. In pictures, these can help find edges, shapes, and eventually objects.
+Convolution||In image networks, convolution slides a small pattern finder across a picture and calculates a score at each spot. Using the same finder in many places helps detect a pattern wherever it appears.
+Kernel||A kernel is the small grid of numbers a convolution uses to look for a pattern. As it slides across a picture, it might respond strongly to an edge or a line.
+Pooling||Pooling shrinks a grid of values by summarizing small regions. It might keep the biggest value in each region, like keeping the strongest clue from each patch of a picture.
+Stride||Stride tells a filter how many places to move between calculations. A stride of two checks every other position and usually makes a smaller output grid.
+Padding||Padding adds extra values around the edge of an input before a calculation. It gives a sliding filter room to work near the edges and helps control the output size.
+Recurrent Neural Network|RNN|A recurrent neural network processes a sequence while passing a changing memory from one step to the next. It can use earlier words to help process a later word, though long sequences can be difficult.
+Long Short-Term Memory|LSTM|LSTM is a kind of sequence network with controls for keeping, changing, and forgetting information. These controls help useful clues survive across more steps.
+Gated Recurrent Unit|GRU|A GRU is a sequence network that uses gates to control what information it keeps or replaces. Think of the gates as controls on a small memory notebook.
+Bidirectional Network||A bidirectional network processes a sequence in both directions so it can use clues from before and after a position. That helps with complete sentences, but it needs later information to be available.
+Encoder||An encoder turns an input into a set of numbers that another part of a model can use. It is like making useful notes from a picture or sentence.
+Decoder||A decoder uses a model's internal information to produce an output. It might turn number-based notes into a sentence, sometimes one piece at a time.
+Autoencoder||An autoencoder learns to rebuild its input after turning it into an internal code. Giving it a small code space or another challenge encourages it to learn useful patterns.
+Variational Autoencoder|VAE|A variational autoencoder learns ranges of possible internal codes and uses them to rebuild examples. It can also sample new codes to create new examples similar to its training data.
+Generative Adversarial Network|GAN|A GAN trains two models together: one makes examples and the other tries to tell made-up examples from real ones. Their competition can help the maker create more realistic results.
+Residual Connection||A residual connection adds an earlier layer's values directly to a later layer's result. This shortcut helps information and learning signals travel through a deep network.
+Transfer Learning||Transfer learning reuses what a model learned on one task to help with another. A model that learned general picture patterns might later learn to recognize different flowers with fewer examples.
+Early Stopping||Early stopping ends training when a chosen check stops improving. It is like stopping practice when more repetition starts helping memorization more than real understanding.
+Cross-Entropy Loss||Cross-entropy loss measures how little probability a model gives to the correct answer. Giving a very confident wrong answer produces a much bigger penalty.
+Tensor||A tensor is a container of numbers arranged along zero, one, or more directions. A single number, a list, a table, and a stack of tables are all examples.
 `;
 
 const modernAI = `
-Large Language Model|LLM|A large language model is trained on substantial language data to model or generate text. Its fluent responses can still contain errors and unsupported claims.
-Foundation Model||A foundation model is trained on broad data for adaptation to many downstream tasks. It may process text, images, audio, or several input types.
-Generative AI|GenAI|Generative AI produces content such as text, images, audio, or code from learned patterns. Output reflects training and the conditions supplied at generation time.
-Transformer||A transformer is a neural architecture built around attention and other processing layers. It models relationships between positions without requiring an RNN's sequential recurrence.
-Attention||Attention computes weighted combinations of representations according to their relevance to a query. It lets a model select useful information from different positions.
-Self-Attention||Self-attention relates positions within the same sequence. Each representation is updated using information from other allowed positions.
-Multi-Head Attention||Multi-head attention runs several attention operations using different learned projections. Combined outputs represent multiple types of relationships.
-Positional Encoding||Positional encoding supplies order or relative-position information to a model. It helps attention-based models distinguish the same tokens arranged differently.
-Token||A token is an input or output unit processed by a language model. It may be a word, word fragment, punctuation, or another symbol depending on the tokenizer.
-Tokenization||Tokenization converts content into discrete units and their identifiers. Its design affects sequence length and how information is represented.
-Embedding||An embedding is a learned numeric vector representing a token, passage, image, or other item. Vector similarity can reflect useful relationships between items.
-Context Window||A context window limits the tokenized information a model can consider in a request or sequence. Input and generated-token accounting depends on the system.
-Prompt||A prompt is input supplied to guide a model's response. It can contain instructions, examples, conversation history, and reference material.
-Prompt Engineering||Prompt engineering designs and tests inputs to improve model behavior. Clear prompts help but do not guarantee correct results.
-System Prompt||A system prompt provides high-level instructions or context within an application. Its authority relative to other instructions depends on the model and interface.
-Zero-Shot Prompting||Zero-shot prompting requests a task without including demonstrations of it in the prompt. The model relies on prior training and the supplied instructions.
-Few-Shot Prompting||Few-shot prompting includes a small number of examples showing a desired task or format. These guide the response without necessarily changing model weights.
-Chain-of-Thought Prompting|CoT|Chain-of-thought prompting encourages intermediate reasoning steps before an answer. Visible reasoning can be mistaken or unfaithful and is not proof of correctness.
-In-Context Learning|ICL|In-context learning adapts model responses using information or examples in the current context. It does not ordinarily update model parameters.
-Pretraining||Pretraining is an initial learning stage that builds broad capabilities from a large dataset. Further training can specialize the model for particular purposes.
-Fine-Tuning||Fine-tuning continues training an existing model on additional data for a particular purpose. It changes parameters rather than simply adding prompt instructions.
-Instruction Tuning||Instruction tuning trains on instructions paired with suitable responses. It aims to improve the ability to follow requests.
-Reinforcement Learning from Human Feedback|RLHF|Reinforcement learning from human feedback uses human judgments to shape behavior through reinforcement learning. A learned reward model often converts preferences into a training signal.
-Direct Preference Optimization|DPO|Direct preference optimization trains on preferred and dispreferred response pairs. It uses a preference objective without a separate reinforcement-learning rollout loop.
-Low-Rank Adaptation|LoRA|Low-rank adaptation learns small low-rank update matrices while keeping selected original weights fixed. It can greatly reduce the number of trainable parameters.
-Quantization||Quantization represents values using a smaller or more limited set of numbers. It can save memory and improve efficiency, sometimes with reduced output quality.
-Knowledge Distillation||Knowledge distillation trains a student using outputs or signals from a teacher model. It often aims to preserve useful behavior in a smaller model.
-Retrieval-Augmented Generation|RAG|Retrieval-augmented generation fetches information and supplies it as context for generation. It can improve grounding, but retrieval errors and unsupported outputs remain possible.
-Vector Database||A vector database stores embeddings and supports finding nearby vectors. It often retrieves semantically related documents or items.
-Semantic Search||Semantic search retrieves information using representations of meaning rather than only exact word matches. Quality depends on the representation, index, and retrieval method.
-Chunking||Chunking divides larger documents into smaller pieces for indexing or processing. Chunk size and overlap influence retrieval and preservation of context.
-Reranking||Reranking scores retrieved candidates to improve their order. A more expensive relevance model can follow a faster initial search.
-Grounding||Grounding connects responses to provided evidence, data, or an environment. A response should be checked against that evidence rather than judged only by fluency.
-Hallucination||A hallucination is generated content that is false or unsupported yet appears plausible. Examples include invented facts, quotations, citations, and document details.
-Temperature||Temperature rescales output scores before sampling to change how concentrated probabilities are. Lower values generally make sampling more predictable without ensuring correctness.
-Top-K Sampling||Top-k sampling limits next-token candidates to the k highest-scoring options. It then samples from the restricted distribution.
-Top-P Sampling||Top-p sampling keeps a high-probability token set whose cumulative probability reaches a chosen threshold. The number of candidates varies with the distribution.
-Greedy Decoding||Greedy decoding selects the highest-probability next token at every step. It does not guarantee the most likely complete sequence or best answer.
-Beam Search||Beam search retains several promising partial sequences during generation. It approximates sequence search but can favor repetitive or unsuitable open-ended responses.
-Autoregressive Model||An autoregressive model predicts each element using preceding elements. Many text generators produce tokens one at a time this way.
-Diffusion Model||A diffusion model learns to reverse a process that gradually corrupts data with noise. Generation typically begins with noise and applies repeated denoising steps.
-Multimodal Model||A multimodal model processes or generates several types of data, such as text and images. Supported combinations depend on architecture and training.
-Mixture of Experts|MoE|A mixture-of-experts model routes inputs to selected specialized network components. Activating only some experts increases total capacity without using every parameter for every token.
-AI Agent||An AI agent uses a model to choose actions and pursue a task across multiple steps. It can call tools, inspect results, and revise its approach within defined limits.
-Tool Calling||Tool calling lets a model request a structured operation such as a calculation or lookup. The surrounding application validates and executes it, then returns the result.
-Prompt Injection||Prompt injection tries to make a model follow unintended instructions embedded in input or retrieved content. Treating outside content as untrusted data helps limit the risk.
-Jailbreak||A jailbreak attempts to bypass intended behavioral restrictions. Success depends on the system and does not imply a general defeat of all protections.
-Guardrails||Guardrails are checks and controls around inputs, actions, or outputs. They can reduce unwanted behavior but need evaluation and offer no absolute guarantee.
-Model Evaluation||Model evaluation measures behavior using chosen tasks, datasets, and criteria. Useful evaluation reflects intended use and looks beyond a single benchmark score.
-Inference||Inference runs a trained model to produce outputs from new inputs. Resource requirements depend on model size, input length, hardware, and generation settings.
+Large Language Model|LLM|A large language model learns patterns from lots of text so it can work with language and write responses. Its answers can sound convincing even when the facts are wrong.
+Foundation Model||A foundation model learns from a broad collection of data and can be adapted for many jobs. It is like a common starting kit for building different AI helpers.
+Generative AI|GenAI|Generative AI creates things such as stories, pictures, music, or computer code using patterns it has learned. What it makes depends on its training and the instructions it receives.
+Transformer||A transformer is a kind of neural network that uses attention to connect useful parts of its input. This helps it work with relationships between words or other pieces of information.
+Attention||Attention lets a model give more weight to the pieces of information that seem useful for a calculation. It is like checking the most helpful clues instead of treating every clue equally.
+Self-Attention||Self-attention lets different parts of the same input share useful clues with one another. In a sentence, it can help connect a describing word with the thing it describes.
+Multi-Head Attention||Multi-head attention runs several attention calculations that can look for different relationships. It is like several helpers examining the same sentence for different kinds of clues.
+Positional Encoding||Positional encoding gives a model clues about where pieces of information appear in a sequence. It helps show the difference between dog bites person and person bites dog.
+Token||A token is one small piece of information a language model reads or writes at a time. It can be a whole word, part of a word, punctuation, or another symbol.
+Tokenization||Tokenization breaks text into the pieces a model uses and gives each piece a number. It is like cutting a sentence into labeled building blocks.
+Embedding||An embedding is a list of numbers that represents a word, picture, or other item. Items with related meanings can have similar lists, like nearby locations on a meaning map.
+Context Window||A context window is the limit on how many tokens a model can work with in a sequence. Think of it as the size of the desk holding the instructions, conversation, and other text it can currently use.
+Prompt||A prompt is the information you give an AI to guide its reply. It might be a question, a set of instructions, an example, or a passage to explain.
+Prompt Engineering||Prompt engineering means trying and improving instructions so an AI is more likely to do a task well. Clear instructions and examples can help, but they do not guarantee a correct answer.
+System Prompt||A system prompt gives an AI the application's general instructions and context. It might describe the helper's role and rules, with its priority depending on how the system is built.
+Zero-Shot Prompting||Zero-shot prompting asks an AI to do a task without showing it a worked example in the prompt. You might simply ask it to translate a sentence into Spanish.
+Few-Shot Prompting||Few-shot prompting shows an AI a few examples before asking it to do a similar task. It is like showing two completed puzzle rows before asking someone to fill the next one.
+Chain-of-Thought Prompting|CoT|Chain-of-thought prompting asks a model to work through intermediate steps before giving an answer. Written steps can still contain mistakes, so they are not proof that the answer is right.
+In-Context Learning|ICL|In-context learning means a model uses examples or information in the current prompt to guide its reply. It is like consulting a note during a task without changing the model's learned settings.
+Pretraining||Pretraining is an early stage where a model learns broad patterns from a large collection of examples. Later training can build on that starting knowledge for more specific jobs.
+Fine-Tuning||Fine-tuning gives an already trained model more training for a particular purpose. It changes the model's learned numbers, like giving a skilled player extra practice in one game.
+Instruction Tuning||Instruction tuning trains a model with examples of requests and suitable answers. It helps the model learn how to respond to instructions such as summarize this story.
+Reinforcement Learning from Human Feedback|RLHF|RLHF uses people's judgments to help train an AI through reward scores. A learned scoring model often turns those preferences into feedback that guides further training.
+Direct Preference Optimization|DPO|DPO trains a model using pairs of answers where one is preferred over the other. It directly encourages preferred answers without a separate round of reinforcement-learning practice.
+Low-Rank Adaptation|LoRA|LoRA adapts a model by training small sets of extra numbers while keeping selected original numbers fixed. It is like adding a compact adjustment kit instead of changing the whole machine.
+Quantization||Quantization stores or uses numbers with fewer possible values. It can make a model smaller and faster, like rounding measurements to save space, but may lose useful detail.
+Knowledge Distillation||Knowledge distillation trains a student model using answers or other signals from a teacher model. The goal is often to make a smaller model that keeps some of the larger model's skills.
+Retrieval-Augmented Generation|RAG|RAG looks up information and gives it to an AI to help it write an answer. It is like answering with an open reference book, though the lookup and the answer can still be wrong.
+Vector Database||A vector database stores number lists that represent items and helps find similar lists. It can help locate passages with related meanings, even when their words differ.
+Semantic Search||Semantic search looks for information by meaning rather than only matching exact words. Searching for a chilly day might also find a passage about cold weather.
+Chunking||Chunking splits a large document into smaller pieces for a system to search or process. It is like dividing a textbook into sections so the useful part is easier to find.
+Reranking||Reranking looks again at a list of search results and rearranges them by how useful they seem. It is like sorting a pile of possible books after a quick first search.
+Grounding||Grounding connects an AI's answer to evidence, data, or things it can observe. It is like pointing to the page that supports an answer, then checking that the page really agrees.
+Hallucination||An AI hallucination is an answer that sounds believable but contains made-up or unsupported information. The AI might invent a fact, a quote, or even a book that does not exist.
+Temperature||Temperature is a setting that changes how predictable a model's token choices are when sampling. Lower settings usually favor more likely choices, but do not make the facts automatically correct.
+Top-K Sampling||Top-k sampling lets a model choose its next token only from a fixed number of top choices. If k is five, it picks from the five highest-scoring options.
+Top-P Sampling||Top-p sampling keeps a set of likely next tokens whose combined chance reaches a chosen amount. The model then picks from that set, which can be small or large depending on its scores.
+Greedy Decoding||Greedy decoding always picks the next token with the highest probability. Taking the best-looking next step does not promise the best complete answer.
+Beam Search||Beam search keeps several promising unfinished answers and extends them step by step. It explores more options than keeping only one, but can still miss the best answer.
+Autoregressive Model||An autoregressive model predicts the next piece using the pieces that came before it. A text generator can do this repeatedly, adding one token after another.
+Diffusion Model||A diffusion model learns how to remove added noise from data. To make a picture, it can start with random noise and gradually turn it into an image.
+Multimodal Model||A multimodal model can work with more than one kind of information, such as text, images, or sound. Depending on its design, it might explain a photo or create a picture from words.
+Mixture of Experts|MoE|A mixture-of-experts model has several specialized parts and selects some of them for each input. It is like sending a question to a few relevant helpers instead of asking the whole team.
+AI Agent||An AI agent uses a model to choose actions while working toward a goal over several steps. It might look up information, use a tool, check the result, and decide what to do next.
+Tool Calling||Tool calling lets an AI ask an application to run a specific operation. It is like asking a calculator to do a sum and using the returned answer.
+Prompt Injection||Prompt injection hides unwanted instructions inside material an AI reads, such as a webpage. It is like a note inside a book trying to tell the reader to ignore the teacher's directions.
+Jailbreak||A jailbreak is an attempt to make an AI bypass its intended behavior rules. A trick that works in one situation may not work in another.
+Guardrails||Guardrails are checks and limits meant to reduce unwanted AI behavior. Like safety rails on a path, they help but cannot prevent every possible problem.
+Model Evaluation||Model evaluation checks how well an AI works on chosen tasks. Useful checks include the jobs people will actually use it for, along with mistakes a single score might hide.
+Inference||Inference means using a trained model to produce a result from an input. When you send a picture to a trained cat detector and get its answer, that is inference.
 `;
 
 export const categories = ['Artificial Intelligence Fundamentals', 'Machine Learning', 'Deep Learning and Neural Networks', 'Modern AI and LLM Terminology'];
