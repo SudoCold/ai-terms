@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { readFileSync } from 'node:fs';
 import { categories, terms } from '../src/data/terms.js';
+import { explanations } from '../src/data/explanations.js';
 
 const profile = path.resolve('.cache/test-desktop-profile');
 const executablePath = process.argv[2] ? path.resolve(process.argv[2]) : undefined;
@@ -28,6 +29,8 @@ try {
   assert.equal(await page.locator('.term-row').count(), 200);
   await page.screenshot({path:'test-results/library.png'});
   const search = page.getByRole('searchbox');
+  const summary = page.locator('.term-explanation > summary');
+  const paragraphs = page.locator('.explanation-text > p');
   for (const [i, query, name] of [[0,'AI','Artificial Intelligence'],[1,'PCA','Principal Component Analysis'],[2,'LSTM','Long Short-Term Memory'],[3,'RAG','Retrieval-Augmented Generation']]) {
     await page.locator('.subject-nav').getByRole('button',{name:new RegExp(categories[i])}).click();
     await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===50);
@@ -38,7 +41,15 @@ try {
     assert.equal(await page.locator('.term-row').count(), 1);
     await page.locator('.term-link').click();
     await page.getByRole('heading',{level:1,name:`${name}.`,exact:true}).waitFor();
-    assert.equal(await page.locator('.definition-card > p').innerText(), terms.find(term=>term.name===name).definition);
+    const term = terms.find(term=>term.name===name);
+    assert.equal(await page.locator('.definition-card > p').innerText(), term.definition);
+    assert.equal(await paragraphs.first().isVisible(), false);
+    await summary.focus();
+    await page.keyboard.press('Enter');
+    await paragraphs.first().waitFor({state:'visible'});
+    assert.deepEqual(await paragraphs.allTextContents(), explanations.get(term.id));
+    await page.keyboard.press('Space');
+    await paragraphs.first().waitFor({state:'hidden'});
     if (i===3) await page.screenshot({path:'test-results/definition.png'});
     await page.getByRole('button',{name:'Save term',exact:true}).click();
     await page.getByRole('link',{name:'Back to all terms',exact:true}).click();
@@ -79,6 +90,12 @@ try {
   await page.locator('.term-link').first().click();
   await page.locator('.definition-card').waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), true);
+  await page.setViewportSize({width:375,height:812});
+  await summary.click();
+  await paragraphs.last().waitFor({state:'visible'});
+  assert.equal(await page.locator('.explanation-text').evaluate(el=>el.scrollWidth<=el.clientWidth), true);
+  await paragraphs.last().scrollIntoViewIfNeeded();
+  await page.screenshot({path:'test-results/explanation-narrow.png'});
   await page.getByRole('button',{name:'Set 2',exact:true}).click();
   await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===200);
   assert.equal(await page.locator('.term-row').count(),200);
@@ -93,7 +110,16 @@ try {
     await page.locator('.term-link').click();
     await page.getByRole('heading',{name:`${name}.`,exact:true}).waitFor();
     assert.ok((await page.locator('.related-card').evaluateAll(links=>links.every(a=>a.hash.includes('set=set-2')))));
+    assert.equal(await paragraphs.first().isVisible(), false);
     if(i===3) await page.screenshot({path:'test-results/definition-set2.png'});
+    await summary.click();
+    await paragraphs.first().waitFor({state:'visible'});
+    assert.deepEqual(await paragraphs.allTextContents(), explanations.get(terms.find(term=>term.name===name).id));
+    if(i===3) {
+      await page.screenshot({path:'test-results/explanation-set2.png'});
+      await page.locator('.related-card').first().click();
+      await page.waitForFunction(()=>!document.querySelector('.term-explanation').open);
+    }
   }
   await page.getByRole('button',{name:'Set 1',exact:true}).click();
   await page.waitForFunction(()=>document.querySelectorAll('.term-row').length===200);

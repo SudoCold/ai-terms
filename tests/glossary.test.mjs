@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { categories, terms, sets, termsForSet, filterTerms, dailyTerm } from '../src/data/terms.js';
+import { explanations } from '../src/data/explanations.js';
 import { randomTermIds } from '../src/learning.js';
 import { readIds, readVisitedIds, writeIds, readRandomBatch, randomBatchKey, readActiveSet } from '../src/storage.js';
 
@@ -16,6 +17,16 @@ test('400 distinct terms; each library has 50 per subject and concise definition
     assert.ok(term.definition.length > 70 && term.definition.length < 360, term.name);
     assert.equal(term.definition.match(/[.!?](?:\s|$)/g)?.length, 2, term.name);
     assert.equal(typeof term.abbreviation, 'string');
+  }
+});
+test('every term in both libraries has its own two-paragraph explanation', () => {
+  assert.deepEqual([...explanations.keys()].sort(), terms.map(term => term.id).sort());
+  assert.equal(new Set([...explanations.values()].flat()).size, terms.length * 2);
+  for (const { id, definition } of terms) {
+    const paragraphs = explanations.get(id);
+    assert.equal(paragraphs.length, 2, id);
+    assert.ok(paragraphs.every(paragraph => paragraph.trim().split(/\s+/).length >= 20), id);
+    assert.ok(paragraphs.join(' ').length > definition.length, id);
   }
 });
 test('kid-friendly rewrites preserve both libraries\' original identities for saved progress', () => {

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { BrainCircuit, Network, Bot, Cpu, ArrowDownAZ, ArrowLeft, ArrowRight, ArrowUpRight, Bookmark, BookOpen, Check, ChevronRight, Clock3, Layers3, RotateCcw, Search, Shuffle, Sparkles, X } from 'lucide-react';
 import { categories, dailyTerm, filterTerms, slugify, terms, sets, termsForSet } from './data/terms.js';
+import { explanations } from './data/explanations.js';
 import { readIds, readVisitedIds, writeIds, readRandomBatch, randomBatchKey, readActiveSet, writeActiveSet } from './storage.js';
 import { randomTermIds } from './learning.js';
 import { version } from '../package.json';
@@ -197,7 +198,17 @@ export default function App() {
             <div className="detail-title-row"><div><h1 ref={headingRef} tabIndex={-1}>{term.name}<span className="title-period">.</span></h1>{term.abbreviation && <div className="detail-abbreviation">Also known as <strong>{term.abbreviation}</strong></div>}</div>
               <button className={`save-detail ${saved.includes(term.id) ? 'is-saved' : ''}`} onClick={() => toggleSaved(term.id)} aria-pressed={saved.includes(term.id)}>{saved.includes(term.id) ? <Check size={17} /> : <Bookmark size={17} />}{saved.includes(term.id) ? 'Saved' : 'Save term'}</button>
             </div>
-            <article className="definition-card"><div className="eyebrow"><BookOpen size={16} />IN PLAIN ENGLISH</div><p>{term.definition}</p><div className="definition-footer"><span className={`mini-dot ${slugify(term.category)}`} />{term.category}<span className="reading-time">A little clarity, every day.</span></div></article>
+            <article className="definition-card">
+              <div className="eyebrow"><BookOpen size={16} />IN PLAIN ENGLISH</div>
+              <p>{term.definition}</p>
+              <details key={term.id} className="term-explanation">
+                <summary>Read a longer explanation</summary>
+                <div className="explanation-text">
+                  {explanations.get(term.id).map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              </details>
+              <div className="definition-footer"><span className={`mini-dot ${slugify(term.category)}`} />{term.category}<span className="reading-time">A little clarity, every day.</span></div>
+            </article>
             <section className="related-section"><div className="section-heading"><h2>Connect the dots</h2><span>More from {term.category}</span></div><div className="related-grid">{related.map(item => <a href={termHref(item.id, view)} className={`related-card ${visited.includes(item.id) ? 'is-opened' : ''}`} key={item.id}><CategoryBadge category={item.category} /><h3>{item.name}</h3>{visited.includes(item.id) && <span className="opened-label"><Check size={12} />Opened</span>}<ArrowUpRight size={20} /></a>)}</div></section>
             <div className="detail-bottom"><span>There’s always another idea to explore.</span><button onClick={surprise}><Shuffle size={16} />Surprise me</button></div>
           </> : <div className="empty-state"><BookOpen size={32} /><h1 ref={headingRef} tabIndex={-1}>Term not found</h1><p>That term isn’t in this glossary.</p><button className="primary-button" onClick={() => navigate('library')}>Explore all terms <ArrowRight size={16} /></button></div> : <>

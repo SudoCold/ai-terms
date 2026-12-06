@@ -7,6 +7,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { categories, terms } from '../src/data/terms.js';
+import { explanations } from '../src/data/explanations.js';
 
 const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
 const executable = path.resolve(process.argv[2] || `release/AI-Terms-${version}-Windows.exe`);
@@ -76,6 +77,9 @@ try {
   await page.locator('.term-link').first().click();
   await page.locator('.definition-card').waitFor();
   assert.equal(await page.locator('.definition-card > p').innerText(),terms.find(term=>term.id===batch2[0]).definition);
+  await page.locator('.term-explanation > summary').click();
+  await page.locator('.explanation-text > p').first().waitFor({state:'visible'});
+  assert.deepEqual(await page.locator('.explanation-text > p').allTextContents(), explanations.get(batch2[0]));
   await page.getByRole('button',{name:'Save term',exact:true}).click();
   await app.close(); app=null;
   console.log('Portable launcher opened and closed successfully.');

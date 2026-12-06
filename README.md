@@ -2,7 +2,7 @@
 
 A modern, offline Windows desktop glossary with **400 concepts in two separate libraries**, each organized into four subjects. Built with Electron, React, and Vite.
 
-[**Download AI Terms 1.0.2 for Windows**](https://github.com/SudoCold/ai-terms/releases/download/v1.0.2/AI-Terms-1.0.2-Windows.exe)
+[**Download AI Terms 1.1.0 for Windows**](https://github.com/SudoCold/ai-terms/releases/download/v1.1.0/AI-Terms-1.1.0-Windows.exe)
 
 Download the executable and double-click it. This is a portable Windows x64 app; no installer, account, API key, internet connection, or Node.js installation is needed. The first launch may take a moment while the bundled runtime extracts. The executable is unsigned.
 
@@ -12,14 +12,14 @@ Download the executable and double-click it. This is a portable Windows x64 app;
 
 ## Libraries and subjects
 
-Use the **Set 1 / Set 2** buttons above the page to choose your library. **Set 1** contains the 200 original terms from version 1.0.0. **Set 2** adds 200 different terms. Version 1.0.2 rewrites all 400 definitions in kid-friendly language while keeping their names and IDs. Each library contains:
+Use the **Set 1 / Set 2** buttons above the page to choose your library. **Set 1** contains the 200 original terms from version 1.0.0. **Set 2** adds 200 different terms. Each library contains:
 
 - Artificial Intelligence Fundamentals — 50 terms
 - Machine Learning — 50 terms
 - Deep Learning and Neural Networks — 50 terms
 - Modern AI and LLM Terminology — 50 terms
 
-Each definition uses two short sentences with simple words and familiar examples, such as recipes, toys, and practice quizzes. Important distinctions and limitations are explained in plain language. Select a term to open its own definition page.
+Select a term for a two-sentence definition. Choose **Read a longer explanation** below it for two more paragraphs that use everyday examples to show how the idea works. Both sets include longer explanations for every term.
 
 ![The separate Set 2 library](docs/screenshots/library-set2.png)
 
@@ -41,7 +41,7 @@ Progress is saved locally under Electron's user-data directory, normally `%APPDA
 
 When upgrading from AI Terms 1.0.0, close the earlier app and open the new executable. Existing opened markers, bookmarks, recent history, and the exact Random 10 batch are retained in Set 1. Set 2 begins unopened with no selected random batch; click its shuffle button to select one.
 
-When upgrading from AI Terms 1.0.1, both libraries retain their opened markers, bookmarks, recent history, and exact Random 10 batches. Close the old app and launch version 1.0.2 using the same Windows profile.
+When upgrading from AI Terms 1.0.1 or 1.0.2, both libraries retain their opened markers, bookmarks, recent history, and exact Random 10 batches. Close the old app and launch version 1.1.0 using the same Windows profile.
 
 ## Development
 
@@ -65,9 +65,9 @@ npm run package
 node scripts/smoke-portable.mjs
 ```
 
-Packaging writes `release/AI-Terms-1.0.2-Windows.exe` and `release/win-unpacked/AI Terms.exe`. Tests use separate profiles under `.cache/`, leaving ordinary user progress untouched. Test screenshots go into `test-results/`.
+Packaging writes `release/AI-Terms-1.1.0-Windows.exe` and `release/win-unpacked/AI Terms.exe`. Tests use separate profiles under `.cache/`, leaving ordinary user progress untouched. Test screenshots go into `test-results/`.
 
-The Set 1 glossary lives in `src/data/terms.js`, with Set 2 in `src/data/set2.js`. IDs derive from term names; preserve existing names/IDs if future releases should retain progress. Tests verify both libraries' term identities against version 1.0.1 digests (allowing definition edits), unique names and IDs, 50 terms per subject in each library, concise definitions, isolated shuffle pools, upgrade migration, independent resets, responsive layouts, and persistence across complete portable-app restarts.
+The Set 1 glossary lives in `src/data/terms.js`, with Set 2 in `src/data/set2.js` and both sets' longer explanations in `src/data/explanations.js`. IDs derive from term names. Keep existing names and IDs to preserve progress across releases. Tests verify both libraries' term identities against version 1.0.1 digests, coverage for short and long explanations, isolated shuffle pools, upgrade migration, responsive layouts, and persistence across portable-app restarts.
 
 The desktop shell uses context isolation, sandboxed renderers, disabled renderer Node.js integration, a restrictive content security policy, blocked external navigation, and denied permission requests.
 
